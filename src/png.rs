@@ -56,18 +56,21 @@ fn draw(
     macro_rules! chart {
         ($y_range:expr, $base:expr) => {{
             let mut chart = ChartBuilder::on(&root)
-                .caption(title.unwrap_or("Histogram"), ("sans-serif", 28))
+                .caption(title.unwrap_or("Histogram"), ("sans-serif", 34))
                 .margin(20)
-                .x_label_area_size(50)
-                .y_label_area_size(70)
+                .x_label_area_size(70)
+                .y_label_area_size(100)
                 .build_cartesian_2d(x_range.clone(), $y_range)
                 .map_err(|e| error(path, e))?;
             let mut mesh = chart.configure_mesh();
             mesh.disable_x_mesh()
                 .x_desc(x_desc)
                 .y_desc("Count")
+                .label_style(("sans-serif", 20))
+                .axis_desc_style(("sans-serif", 24))
                 .x_label_formatter(&x_label)
-                .y_label_formatter(&|y: &f64| format!("{y:.0}"));
+                // Counts are whole numbers; small ranges also get ticks in between, left unlabeled
+                .y_label_formatter(&|y: &f64| if (y - y.round()).abs() < 1e-6 { format!("{:.0}", y.round()) } else { String::new() });
             if x_desc.is_empty() {
                 // Categories: one label at the centre of each bar
                 mesh.x_labels(n_bars * 2 + 1);
