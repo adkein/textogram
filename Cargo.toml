@@ -1,0 +1,22 @@
+[package]
+name = "textogram"
+version = "0.2.0"
+edition = "2021"
+description = "Text-based histograms of numbers or categories, read one per line"
+authors = ["Carl Smith"]
+repository = "https://github.com/adkein/textogram"
+readme = "README.md"
+keywords = ["histogram", "cli", "text", "plot"]
+categories = ["command-line-utilities", "visualization"]
+
+[features]
+default = ["png"]
+png = ["dep:plotters"]
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+plotters = { version = "0.3.7", default-features = false, features = ["bitmap_backend", "bitmap_encoder", "ttf"], optional = true }
+
+[profile.release]
+lto = true
+codegen-units = 1
