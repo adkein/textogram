@@ -5,3 +5,7 @@
 
 venv/
 /target/
+
+# Vim swap files, and the default --png output
+*.swp
+out.png
